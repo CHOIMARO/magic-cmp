@@ -52,11 +52,9 @@ val networkModule = module {
                 level = LogLevel.BODY
             }
 
-            // [Auth Interceptor & Base URL 대체]
-            // defaultRequest를 쓰면 모든 요청에 기본 URL과 헤더가 적용됨
+            // [Auth Interceptor 대체]
+            // defaultRequest를 쓰면 모든 요청에 같은 헤더와 파라미터가 적용됨
             defaultRequest {
-                url(BuildConfig.BASE_URL)
-
                 // 기존 Interceptor 로직: 헤더 추가
                 // 주의: BuildConfig는 commonMain에서 바로 접근이 안될 수 있음 (BuildConfig 플러그인 필요)
 //                header("Authorization", "KakaoAK ${"YOUR_API_KEY"}")

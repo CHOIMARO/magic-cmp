@@ -15,7 +15,6 @@ val localProperties = Properties().apply {
 
 // 2. 키 값 가져오기 (없으면 빈 문자열)
 val pixabayKey = localProperties.getProperty("PIXABAY_API_KEY") ?: ""
-val baseUrl = localProperties.getProperty("BASE_URL") ?: "https://default.url.com/"
 
 // 3. BuildConfig 파일 생성 태스크 정의
 val generateBuildConfig = tasks.register<Sync>("generateBuildConfig") {
@@ -28,7 +27,6 @@ val generateBuildConfig = tasks.register<Sync>("generateBuildConfig") {
             |
             |object BuildConfig {
             |    const val PIXABAY_API_KEY = "$pixabayKey"
-            |    const val BASE_URL = "$baseUrl"
             |}
             """.trimMargin()
         )
